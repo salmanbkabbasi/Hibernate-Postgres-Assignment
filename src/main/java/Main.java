@@ -3,6 +3,7 @@ import entity.Employee;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) {
@@ -13,18 +14,25 @@ public class Main {
         try {
             transaction.begin();
 
-//            Employee zain = new Employee();
-////            zain.setId(6);
-//            zain.setFirstName("Zain");
-//            zain.setLastName("khan");
-//            zain.setEmail("zain2@gmail.com");
-//            zain.setSalary(new BigDecimal("1000.00"));
-//
-//            Department hrDept = entityManager.find(Department.class, 1);
-//            zain.setDept(hrDept);
-//
-//            entityManager.persist(zain);
-//            System.out.println("ZAIN SAVED! ID: " + zain.getId());
+
+            Department qcDept = new Department();
+            qcDept.setDeptName("QC");
+            qcDept.setLocation("Faisalabad");
+            entityManager.persist(qcDept);
+            System.out.println("QC Department Saved! ID: " + qcDept.getId());
+
+            Employee ali = new Employee();
+//            salman.setId(6);
+            ali.setFirstName("Ali");
+            ali.setLastName("Khawaja");
+            ali.setEmail("alikhawaja1@gmail.com");
+            ali.setSalary(new BigDecimal("5000.00"));
+
+            Department hrDept = entityManager.find(Department.class, 1);
+            ali.setDept(hrDept);
+
+            entityManager.persist(ali);
+            System.out.println("SALMAN SAVED! ID: " + ali.getId());
 
 
 
